@@ -1,5 +1,4 @@
 
-
 public class Constants {
 
     // ID starting values and structure capacities
