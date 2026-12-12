@@ -1,14 +1,16 @@
 public class OrderItem {
-    private int productId;
-    private String name;
-    private int quantity;
-    private int unitPrice;
+    private final int productId;
+    private final String name;
+    private final int quantity;
+    private final int unitPrice;
+    private final int subtotal;
 
     public OrderItem(int productId, String name, int quantity, int unitPrice) {
         this.productId = productId;
         this.name = name;
         this.quantity = Math.max(0, quantity);
         this.unitPrice = Math.max(0, unitPrice);
+        this.subtotal = this.quantity * this.unitPrice;
     }
 
     public int getProductId() {
@@ -28,6 +30,6 @@ public class OrderItem {
     }
 
     public int getSubtotal() {
-        return quantity * unitPrice;
+        return subtotal;
     }
 }
