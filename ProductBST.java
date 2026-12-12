@@ -55,8 +55,8 @@ public class ProductBST {
     public Product[] searchPrice(int price) {
         Product[] buffer = new Product[size];        // at most 'size' matches
         int found = collectPrice(root, price, buffer, 0);
-        Product[] result = new Product[found];       // exact size, manual copy
-        for (int i = 0; i < found; i++) result[i] = buffer[i];
+        Product[] result = new Product[found];       // exact size
+        System.arraycopy(buffer, 0, result, 0, found);
         return result;
     }
 
@@ -105,7 +105,7 @@ public class ProductBST {
         if (node == null) return 0;
         int l = height(node.left);
         int r = height(node.right);
-        return 1 + (l > r ? l : r);
+        return 1 + Math.max(l, r);
     }
 
     /** Nodes with no children. Empty tree = 0. */
@@ -157,10 +157,10 @@ public class ProductBST {
             if (node.left == null) return node.right;                    // one child
             if (node.right == null) return node.left;                    // one child
             // two children: min of right subtree replaces this node's product
-            BSTNode succ = node.right;
-            while (succ.left != null) succ = succ.left;
-            node.product = succ.product;
-            node.right = deleteNode(node.right, succ.product);
+            BSTNode successor = node.right;
+            while (successor.left != null) successor = successor.left;
+            node.product = successor.product;
+            node.right = deleteNode(node.right, successor.product);
         }
         return node;
     }
@@ -215,7 +215,7 @@ public class ProductBST {
         Product[] buffer = new Product[size];
         int found = collectRange(root, min, max, buffer, 0);
         Product[] result = new Product[found];
-        for (int i = 0; i < found; i++) result[i] = buffer[i];
+        System.arraycopy(buffer, 0, result, 0, found);
         return result;
     }
 
@@ -287,7 +287,7 @@ public class ProductBST {
     public Product[] topKCheapest(int k) {
         lastTopKVisits = 0;
         if (k <= 0 || root == null) return new Product[0];
-        int limit = k < size ? k : size;
+        int limit = Math.min(k, size);
         Product[] buffer = new Product[limit];
         int found = collectCheapest(root, buffer, 0, limit);
         return exactCopy(buffer, found);
@@ -308,7 +308,7 @@ public class ProductBST {
     public Product[] topKExpensive(int k) {
         lastTopKVisits = 0;
         if (k <= 0 || root == null) return new Product[0];
-        int limit = k < size ? k : size;
+        int limit = Math.min(k, size);
         Product[] buffer = new Product[limit];
         int found = collectExpensive(root, buffer, 0, limit);
         return exactCopy(buffer, found);
@@ -327,7 +327,7 @@ public class ProductBST {
 
     private Product[] exactCopy(Product[] buffer, int count) {
         Product[] result = new Product[count];
-        for (int i = 0; i < count; i++) result[i] = buffer[i];
+        System.arraycopy(buffer, 0, result, 0, count);
         return result;
     }
 
