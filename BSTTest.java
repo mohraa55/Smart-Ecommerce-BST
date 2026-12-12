@@ -74,8 +74,9 @@ public class BSTTest {
         ProductBST t = new ProductBST();
         boolean safe = true;
         try {
+            int emptySize = t.size();
             check("isEmpty, size 0, height 0, leaves 0",
-                    t.isEmpty() && t.size() == 0 && t.height() == 0 && t.countLeaves() == 0, "P2");
+                    t.isEmpty() && emptySize == 0 && t.height() == 0 && t.countLeaves() == 0, "P2");
             check("findMin / findMax are null", t.findMin() == null && t.findMax() == null, "P2");
             check("searchPrice -> empty array (not null)", isEmptyArray(t.searchPrice(100)), "P2");
             check("searchRange -> empty array (not null)", isEmptyArray(t.searchRange(1, 1000)), "P4");
