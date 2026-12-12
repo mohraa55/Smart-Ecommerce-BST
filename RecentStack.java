@@ -1,5 +1,5 @@
 public class RecentStack {
-    private int[] data = new int[Constants.HISTORY_CAPACITY];
+    private final int[] data = new int[Constants.HISTORY_CAPACITY];
     private int top = 0; // number of elements; next free index
 
     public boolean isFull()  { return top == Constants.HISTORY_CAPACITY; }
@@ -14,6 +14,7 @@ public class RecentStack {
     }
 
     /** Removes and returns the most recent ID; -1 if empty. */
+    @SuppressWarnings("unused")   // part of the required API (spec); not called by the UI yet
     public int pop() {
         if (isEmpty()) return -1;
         top--;
@@ -21,6 +22,7 @@ public class RecentStack {
     }
 
     /** Most recent ID without removing; -1 if empty. */
+    @SuppressWarnings("unused")   // part of the required API (spec); not called by the UI yet
     public int peek() {
         if (isEmpty()) return -1;
         return data[top - 1];
@@ -33,6 +35,7 @@ public class RecentStack {
     }
 
     /** Raw IDs, most recent first. */
+    @SuppressWarnings("unused")   // part of the required API (spec); StoreService prints its own version
     public void display() {
         if (isEmpty()) {
             System.out.println("No recently viewed products.");
