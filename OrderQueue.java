@@ -1,5 +1,5 @@
 public class OrderQueue {
-    private Order[] data = new Order[Constants.ORDER_QUEUE_CAPACITY];
+    private final Order[]  data = new Order[Constants.ORDER_QUEUE_CAPACITY];
     private int front;   // index of the oldest order
     private int rear;    // index of the newest order
     private int count;   // number of orders currently stored
@@ -15,6 +15,7 @@ public class OrderQueue {
     public int count()       { return count; }
 
     /** Returns false if the queue is full. */
+    @SuppressWarnings("UnusedReturnValue")
     public boolean enqueue(Order o) {
         if (isFull()) return false;
         rear = (rear + 1) % Constants.ORDER_QUEUE_CAPACITY;
