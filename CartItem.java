@@ -1,5 +1,5 @@
 public class CartItem {
-    private int productId;
+    private final int productId;
     private int quantity;
 
     public CartItem(int productId, int quantity) {
@@ -15,6 +15,7 @@ public class CartItem {
         return quantity;
     }
 
+    @SuppressWarnings("unused")
     public void setQuantity(int quantity) {
         if (quantity >= 0) {
             this.quantity = quantity;
