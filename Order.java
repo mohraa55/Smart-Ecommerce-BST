@@ -1,7 +1,7 @@
 public class Order {
-    private int orderId;
-    private OrderItem[] items;
-    private int itemCount;
+    private final int orderId;
+    private final OrderItem[] items;
+    private final int itemCount;
 
     public Order(int orderId, OrderItem[] items) {
         this.orderId = orderId;
@@ -11,9 +11,7 @@ public class Order {
         } else {
             this.itemCount = items.length;
             this.items = new OrderItem[this.itemCount];
-            for (int i = 0; i < this.itemCount; i++) {
-                this.items[i] = items[i];
-            }
+            System.arraycopy(items, 0, this.items, 0, this.itemCount);
         }
     }
 
