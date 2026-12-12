@@ -1,7 +1,7 @@
 public class Product {
-    private int productId;
-    private String name;
-    private String category;
+    private final int productId;
+    private final String name;
+    private final String category;
     private int price;
     private int stock;
 
@@ -21,6 +21,7 @@ public class Product {
         return name;
     }
 
+    @SuppressWarnings("unused")
     public String getCategory() {
         return category;
     }
@@ -49,6 +50,7 @@ public class Product {
         }
     }
 
+    @SuppressWarnings("UnusedReturnValue")
     public boolean reduceStock(int qty) {
         if (qty <= 0 || qty > this.stock) {
             return false;
